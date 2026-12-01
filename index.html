@@ -437,6 +437,61 @@
 
   /* basic image-protection deterrents (not foolproof — see note in chat) */
   img,video{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;user-drag:none;}
+
+  /* ---- Running Family: cleaner view that looks great with or without photos ---- */
+  .mega-panel{
+    aspect-ratio:auto;min-height:440px;
+    background:
+      radial-gradient(circle at 80% 12%, rgba(255,46,196,0.35), transparent 45%),
+      linear-gradient(160deg, var(--uv-deep), var(--cobalt-deep) 70%);
+  }
+  .mega-col:nth-child(2) .mega-panel{
+    background:
+      radial-gradient(circle at 20% 12%, rgba(255,225,77,0.28), transparent 45%),
+      linear-gradient(160deg, var(--pink-hot), var(--uv-deep) 75%);
+  }
+  .mega-col:nth-child(3) .mega-panel{
+    background:
+      radial-gradient(circle at 80% 12%, rgba(138,28,255,0.5), transparent 45%),
+      linear-gradient(160deg, var(--cobalt), var(--cobalt-deep) 75%);
+  }
+  .mega-panel-content{padding:28px 24px 32px;}
+  .panel-chip-list{flex-direction:row;flex-wrap:wrap;gap:10px;}
+  #miles-behind .panel-chip-list li::before{content:"\2713\00a0\00a0";color:var(--yellow);}
+  .race-cloud-row{flex-wrap:wrap;justify-content:center;overflow:visible;cursor:default;}
+  .race-cloud::before{content:"\2192";color:var(--pink);font-weight:900;}
+  .race-progress-track{display:none;}
+  @media (max-width:760px){.mega-panel{aspect-ratio:auto;min-height:0;}}
+
+  /* ---- hero picture slideshow (replaces the hero video) ---- */
+  .hero-slides{
+    position:absolute;inset:0;
+    background:linear-gradient(160deg,var(--uv-deep),var(--cobalt-deep) 70%);
+    filter:saturate(0.82) contrast(1.05) brightness(0.79);
+  }
+  .hero-slides img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    opacity:0;transition:opacity 1.4s ease;
+  }
+  .hero-slides img.active{opacity:1;}
+
+  /* ---- The Mission: still photo grid (replaces pinned video + flying collage) ---- */
+  .pin-wrap{height:auto;padding:90px 0;}
+  .pin-inner{position:relative;height:auto;overflow:visible;}
+  .pin-stage-left{height:auto;}
+  .mission-grid{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .mission-photo{
+    aspect-ratio:4/5;border-radius:18px;overflow:hidden;
+    background:linear-gradient(160deg,var(--uv-deep),var(--cobalt-deep));
+    box-shadow:0 14px 40px rgba(0,0,0,0.5), 0 0 0 3px rgba(255,255,255,0.9);
+  }
+  .mission-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+  @media (max-width:760px){
+    .pin-wrap{padding:50px 0;}
+    .pin-stage-left{flex:0 0 auto;}
+    .mission-grid{grid-template-columns:repeat(2,1fr);gap:10px;}
+    .pin-copy-right{margin-top:28px;}
+  }
 </style>
 </head>
 <body oncontextmenu="return false;">
@@ -476,9 +531,13 @@
 </nav>
 
 <section class="hero" id="run">
-  <video class="hero-video" autoplay muted loop playsinline poster="images/hero-poster4.jpg">
-    <source src="images/video/hero-run4.mp4" type="video/mp4">
-  </video>
+  <!-- HERO PICTURES: drop your photos in the images folder and edit the file names below.
+       Add or remove <img> lines freely; they fade through one after another. -->
+  <div class="hero-slides">
+    <img src="images/hero-1.jpg" alt="Diana Sparkles running">
+    <img src="images/hero-2.jpg" alt="Diana Sparkles at a race">
+    <img src="images/hero-3.jpg" alt="Diana Sparkles with her running family">
+  </div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <h1 class="title">RUN. INSPIRE.<br>CONNECT.</h1>
@@ -497,17 +556,14 @@
     <div class="track-layer b"></div>
     <div class="pin-scrim"></div>
     <div class="pin-stage-left">
-      <div class="run-video-frame">
-        <video autoplay muted loop playsinline poster="images/medal-run-poster.jpg">
-          <source src="images/video/medal-run.mp4" type="video/mp4">
-        </video>
+      <div class="mission-grid">
+        <div class="mission-photo"><img src="images/community-medals.jpg" alt="Run club friends huddled in a circle showing off their race medals"></div>
+        <div class="mission-photo"><img src="images/blue-trio.jpg" alt="Diana Sparkles with two run club friends before a race, matching blue outfits"></div>
+        <div class="mission-photo"><img src="images/group3-signs.jpg" alt="Diana Sparkles with her pace group at a local run club race"></div>
+        <div class="mission-photo"><img src="images/gas-medals.jpg" alt="Diana Sparkles celebrating with friends after a race, holding medals"></div>
+        <div class="mission-photo"><img src="images/friends-1.jpg" alt="Diana Sparkles with her running friends overlooking the Philadelphia skyline"></div>
+        <div class="mission-photo"><img src="images/brand-2.jpg" alt="Diana Sparkles holding her race medal, smiling"></div>
       </div>
-      <div class="collage-photo c1"><img src="images/community-medals.jpg" alt="Run club friends huddled in a circle showing off their race medals"></div>
-      <div class="collage-photo c2"><img src="images/blue-trio.jpg" alt="Diana Sparkles with two run club friends before a race, matching blue outfits"></div>
-      <div class="collage-photo c3"><img src="images/group3-signs.jpg" alt="Diana Sparkles with her pace group at a local run club race"></div>
-      <div class="collage-photo c4"><img src="images/gas-medals.jpg" alt="Diana Sparkles celebrating with friends after a race, holding medals"></div>
-      <div class="collage-photo c5"><img src="images/friends-1.jpg" alt="Diana Sparkles with her running friends overlooking the Philadelphia skyline"></div>
-      <div class="collage-photo c6"><img src="images/brand-2.jpg" alt="Diana Sparkles holding her race medal, smiling"></div>
     </div>
     <div class="pin-copy-right">
       <div class="section-eyebrow">THE MISSION</div>
@@ -555,14 +611,15 @@
             <li>Ryze Mushroom Coffee &rarr; Sparkles15</li>
             <li>Women 5K Classic - Co Captain</li>
             <li>Mt. Fuji International Marathon</li>
-            <li>Nutre Meal Prep &rarr; Sparkles40</li>
+            <li>Legacy of Hope Run Free</li>
+            <li>Ballers X Groove Camp</li>
           </ul>
         </div>
       </div>
     </div>
     <div class="mega-col">
       <h3 class="mega-col-title">Miles Behind Me</h3>
-      <div class="mega-panel">
+      <div class="mega-panel" id="miles-behind">
         <img src="images/Medals.jpeg" alt="Diana Sparkles' race medal rack, showing medals from Spartan, Rocky Run, Philadelphia Marathon Weekend, Love Run Philly, Broad St, and Hyrox NYC">
         <div class="mega-panel-overlay"></div>
         <div class="mega-panel-content">
@@ -575,6 +632,10 @@
             <li>The Philly 10K '26</li>
             <li>Hyrox NYC '26</li>
             <li>The 21.5k '26</li>
+            <li>Philadelphia Distance Run Half Marathon</li>
+            <li>Rocky Run Italian Stallion</li>
+            <li>Lola Challenge PR '26</li>
+            <li>Philadelphia Full Marathon</li>
           </ul>
         </div>
       </div>
@@ -589,6 +650,7 @@
             <li>Philly Track Jawn</li>
             <li>Philly Slow Girl Run Club</li>
             <li>Men's Night Run Club NJ</li>
+            <li>CoreFitness Philly</li>
           </ul>
         </div>
       </div>
@@ -598,11 +660,9 @@
   <div class="upcoming-runs">
     <h3 class="upcoming-runs-title">Races Ahead</h3>
     <div class="race-cloud-row">
-      <div class="race-cloud">Philadelphia Distance Run Half Marathon</div>
-      <div class="race-cloud">Philadelphia Full Marathon</div>
-      <div class="race-cloud">Rocky Run Italian Stallion</div>
-      <div class="race-cloud">Lola Challenge PR '26</div>
       <div class="race-cloud">Mt. Fuji International Marathon '26</div>
+      <div class="race-cloud">RIO International Full Marathon</div>
+      <div class="race-cloud">HYROX Mexico</div>
     </div>
     <div class="race-progress-track"><div class="race-progress-bar"></div></div>
   </div>
@@ -821,35 +881,6 @@
         });
       });
 
-      // pinned run -> missions sequence
-      var pinTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: '.pin-wrap',
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 1,
-        }
-      });
-      // 6-stage collage build-up: photos layer on top of the video until it's fully covered.
-      // Community Events / Brand Partnerships only reveal at the very end, once every photo has landed.
-      pinTl
-        // video starts dimming the moment the first photo begins loading in,
-        // and keeps fading continuously as the collage builds up and covers it
-        .fromTo('.run-video-frame', { opacity: 1 }, { opacity: 0.12, duration: 2.5, ease: 'none' }, 0)
-        // stage 1
-        .to('.c1', { opacity: 1, x: 0, y: 0, rotate: -6, duration: 1, ease: 'power2.out' }, 0)
-        // stage 2
-        .to('.c2', { opacity: 1, x: 0, y: 0, rotate: 5, duration: 1, ease: 'power2.out' }, 0.5)
-        // stage 3
-        .to('.c3', { opacity: 1, x: 0, y: 0, rotate: -2, duration: 1, ease: 'power2.out' }, 1.1)
-        // stage 4
-        .to('.c4', { opacity: 1, x: 0, y: 0, rotate: 5, duration: 1, ease: 'power2.out' }, 1.6)
-        .to('.c5', { opacity: 1, x: 0, y: 0, rotate: -5, duration: 1, ease: 'power2.out' }, 1.85)
-        // stage 5 — final piece completes the collage, photos now cover ~90% of the video
-        .to('.c6', { opacity: 1, scale: 1, rotate: 3, duration: 1, ease: 'power2.out' }, 2.3)
-        // hold, then release
-        .to('.collage-photo', { opacity: 0, duration: 0.6, stagger: 0.03 }, 3.4);
-
       // section fade/stagger reveals
       gsap.utils.toArray('.mega-panel').forEach(function(panel, i){
         gsap.from(panel.querySelector('.mega-panel-content'), {
@@ -868,6 +899,26 @@
       });
     }
   });
+</script>
+<script>
+  document.querySelectorAll('.mega-panel img').forEach(function(i){
+    i.addEventListener('error',function(){ i.style.display='none'; });
+  });
+</script>
+<script>
+  (function(){
+    var imgs=[].slice.call(document.querySelectorAll('.hero-slides img'));
+    imgs.forEach(function(i){ i.addEventListener('error',function(){ i.remove(); }); });
+    var i=0;
+    function show(){
+      var list=document.querySelectorAll('.hero-slides img');
+      if(!list.length) return;
+      list.forEach(function(el,k){ el.classList.toggle('active',k===i%list.length); });
+      i++;
+    }
+    show();
+    setInterval(show,5000);
+  })();
 </script>
 </body>
 </html>
